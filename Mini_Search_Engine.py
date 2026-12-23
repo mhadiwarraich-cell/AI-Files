@@ -34,6 +34,12 @@ def score_count(query):
         for doc_id, count in INDEX.get(term, {}).items():
             scores[doc_id] += count
             
+def score_tf(query):
+    scores = Counter()
+    for term in tokenize(query):
+        for doc_id, count in INDEX.get(term, {}).items():
+            scores[doc_id] += count / LENGTH[doc_id]
+    return scores
 
 
 def idf(term):
